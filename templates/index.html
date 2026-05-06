@@ -1,0 +1,41 @@
+{% extends 'base.html' %} {% block title %}Accueil{% endblock %} {% block
+content %}
+
+<section class="card">
+  <h2>Calculateur d'impression</h2>
+
+  <form action="/calculer" method="POST" enctype="multipart/form-data">
+    <label class="btn">Choisir un document :</label>
+    <input type="file" name="document" required />
+
+    <label>Type d'impression :</label>
+
+    <div class="radio-group">
+      <label
+        ><input type="radio" name="type" value="noir" checked /> Noir &
+        Blanc</label
+      >
+      <label><input type="radio" name="type" value="couleur" /> Couleur</label>
+    </div>
+
+    <label>Nombre de copies :</label>
+    <input type="number" name="copies" min="1" value="1" />
+
+    <button type="submit">Calculer le prix</button>
+  </form>
+
+  {% if erreur %}
+  <p class="error">{{ erreur }}</p>
+  {% endif %} {% if prix %}
+  <div class="resultat">
+    <h3>Résultat</h3>
+    <p><strong>Fichier :</strong> {{ nom }}</p>
+    <p><strong>Pages :</strong> {{ pages }}</p>
+    <p><strong>Copies :</strong> {{ copies }}</p>
+    <p><strong>Type :</strong> {{ type }}</p>
+    <p><strong>Total :</strong> {{ prix }} FCFA</p>
+  </div>
+  {% endif %}
+</section>
+
+{% endblock %}
